@@ -48,7 +48,7 @@ const Navbar = ({
 
   return (
     <>
-      {/* ================= DESKTOP ================= */}
+      {/* ================= DESKTOP NAVBAR ================= */}
 
       <div className="hidden md:flex fixed top-0 left-0 right-0 z-50 items-center justify-between px-8 py-3 bg-themeCard/95 backdrop-blur-md border-b border-orange-500/30 shadow-xl">
 
@@ -69,11 +69,11 @@ const Navbar = ({
                 <button
                   onClick={() => handleClick(item.name)}
                   className={`flex items-center gap-2 px-5 py-2 transition
-                  ${
-                    active === item.name
-                      ? "bg-orange-500 text-white"
-                      : "text-themeText hover:bg-orange-500/20"
-                  }`}
+                    ${
+                      active === item.name
+                        ? "bg-orange-500 text-white"
+                        : "text-themeText hover:bg-orange-500/20"
+                    }`}
                 >
                   {item.icon}
                   {item.name}
@@ -82,34 +82,34 @@ const Navbar = ({
             ))}
           </ul>
         </nav>
-
-        {/* Right Buttons */}
-        <div className="flex items-center gap-3">
-
-          {/* Theme Button */}
-          <button
-            onClick={toggleTheme}
-            className="bg-themeBg border border-orange-500/30 text-themeText w-12 h-12 flex items-center justify-center hover:bg-orange-500 hover:text-white transition"
-            title={isDark ? "Light Mode" : "Dark Mode"}
-          >
-            {isDark ? <FaSun /> : <FaMoon />}
-          </button>
-
-          {/* Resume */}
-          <a
-            href={resume}
-            target="_blank"
-            rel="noreferrer"
-            className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 font-semibold flex items-center gap-2 transition"
-          >
-            <FaFileAlt />
-            Resume
-          </a>
-
-        </div>
       </div>
 
-      {/* ================= MOBILE ================= */}
+      {/* ================= DESKTOP ACTION BUTTONS ================= */}
+
+      <div className="hidden md:flex fixed top-[78px] right-8 z-50 items-center gap-3">
+
+        {/* Theme Button */}
+        <button
+          onClick={toggleTheme}
+          className="w-11 h-11 rounded-full bg-themeCard border border-orange-500/30 text-themeText flex items-center justify-center hover:bg-orange-500 hover:text-white transition shadow-lg"
+          title={isDark ? "Light Mode" : "Dark Mode"}
+        >
+          {isDark ? <FaSun /> : <FaMoon />}
+        </button>
+
+        {/* Resume */}
+        <a
+          href={resume}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-3 rounded-full font-semibold flex items-center gap-2 transition shadow-lg"
+        >
+          <FaFileAlt />
+          Resume
+        </a>
+      </div>
+
+      {/* ================= MOBILE NAVBAR ================= */}
 
       <div className="md:hidden fixed top-0 left-0 right-0 z-50">
 
@@ -121,66 +121,64 @@ const Navbar = ({
           />
         )}
 
-        <div className="relative z-50 flex items-center gap-3 px-3 py-3 bg-themeCard/95 backdrop-blur-md border-b border-orange-500/30 shadow-xl">
+        {/* Main Navbar */}
+        <div className="relative z-50 flex items-center justify-between px-5 py-3 bg-themeCard/95 backdrop-blur-md border-b border-orange-500/30 shadow-xl">
 
-          {/* Logo + Menu */}
-          <div className="flex-1 px-4 py-2 flex justify-between items-center">
+          {/* Logo */}
+          <img
+            src="/logo.png"
+            alt="Logo"
+            className="h-8 w-auto"
+          />
 
-            <img
-              src="/logo.png"
-              alt="Logo"
-              className="h-8"
-            />
+          {/* Hamburger */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="text-2xl text-themeText"
+            aria-label="Toggle navigation menu"
+          >
+            {menuOpen ? <FaTimes /> : <FaBars />}
+          </button>
+        </div>
 
-            <div className="flex items-center gap-4">
+        {/* Mobile Action Buttons */}
+        <div className="relative z-50 flex justify-end items-center gap-3 px-4 pt-3">
 
-              {/* Theme Button */}
-              <button
-                onClick={toggleTheme}
-                className="text-xl text-themeText hover:text-orange-500 transition"
-                title={isDark ? "Light Mode" : "Dark Mode"}
-              >
-                {isDark ? <FaSun /> : <FaMoon />}
-              </button>
-
-              {/* Menu Button */}
-              <button
-                onClick={() => setMenuOpen(!menuOpen)}
-                className="text-2xl text-themeText"
-              >
-                {menuOpen ? <FaTimes /> : <FaBars />}
-              </button>
-
-            </div>
-          </div>
+          {/* Theme Button */}
+          <button
+            onClick={toggleTheme}
+            className="w-10 h-10 rounded-full bg-themeCard border border-orange-500/30 text-themeText flex items-center justify-center hover:bg-orange-500 hover:text-white transition shadow-lg"
+            title={isDark ? "Light Mode" : "Dark Mode"}
+          >
+            {isDark ? <FaSun /> : <FaMoon />}
+          </button>
 
           {/* Resume */}
           <a
             href={resume}
             target="_blank"
-            rel="noreferrer"
-            className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-3 flex items-center gap-2 font-semibold transition whitespace-nowrap"
+            rel="noopener noreferrer"
+            className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2.5 rounded-full flex items-center gap-2 font-semibold transition shadow-lg"
           >
             <FaFileAlt />
             <span className="text-sm">Resume</span>
           </a>
-
         </div>
 
         {/* Mobile Menu */}
         {menuOpen && (
-          <div className="absolute top-full left-3 right-3 z-50 mt-2 bg-themeCard border border-orange-500/20 overflow-hidden shadow-xl">
+          <div className="absolute top-full left-3 right-3 z-50 mt-3 bg-themeCard border border-orange-500/20 rounded-xl overflow-hidden shadow-xl">
 
             {navItems.map((item) => (
               <button
                 key={item.name}
                 onClick={() => handleClick(item.name)}
                 className={`w-full flex items-center gap-3 px-6 py-4 text-left transition
-                ${
-                  active === item.name
-                    ? "bg-orange-500 text-white"
-                    : "hover:bg-orange-500/20 text-themeText"
-                }`}
+                  ${
+                    active === item.name
+                      ? "bg-orange-500 text-white"
+                      : "hover:bg-orange-500/20 text-themeText"
+                  }`}
               >
                 {item.icon}
                 {item.name}
@@ -189,7 +187,6 @@ const Navbar = ({
 
           </div>
         )}
-
       </div>
     </>
   );
