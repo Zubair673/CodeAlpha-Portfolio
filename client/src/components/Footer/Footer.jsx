@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
@@ -79,8 +80,12 @@ const Footer = ({ active, handleNavClick, navItems }) => {
 
         {/* Copyright */}
         <p className="text-center text-gray-500 text-xs mt-6">
-          {settings.copyrightText ||
-            "© 2026 Muhammad Zubair Rauf. All Rights Reserved."}
+          {settings.copyrightText
+            ? settings.copyrightText.replace(
+                /\b(19|20)\d{2}\b/g,
+                String(new Date().getFullYear())
+              )
+            : `© ${new Date().getFullYear()} Muhammad Zubair Rauf. All Rights Reserved.`}
         </p>
 
       </div>

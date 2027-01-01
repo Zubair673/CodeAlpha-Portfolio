@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import {
   FaBars,
@@ -49,19 +50,10 @@ const Navbar = ({
     <>
       {/* ================= DESKTOP ================= */}
 
-      <div className="hidden md:flex fixed top-5 left-0 right-0 z-50 items-center justify-between px-8">
+      <div className="hidden md:flex fixed top-0 left-0 right-0 z-50 items-center justify-between px-8 py-3 bg-themeCard/95 backdrop-blur-md border-b border-orange-500/30 shadow-xl">
 
         {/* Logo */}
-        <div
-          className="
-            bg-themeCard/90
-            backdrop-blur-md
-            border border-orange-500/30
-            rounded-full
-            px-5 py-3
-            shadow-xl
-          "
-        >
+        <div className="px-5 py-2">
           <img
             src="/logo.png"
             alt="Logo"
@@ -70,22 +62,13 @@ const Navbar = ({
         </div>
 
         {/* Navigation */}
-        <nav
-          className="
-            bg-themeCard/90
-            backdrop-blur-md
-            border border-orange-500/30
-            rounded-full
-            px-6 py-3
-            shadow-xl
-          "
-        >
+        <nav className="px-4 py-2">
           <ul className="flex items-center gap-3">
             {navItems.map((item) => (
               <li key={item.name}>
                 <button
                   onClick={() => handleClick(item.name)}
-                  className={`flex items-center gap-2 px-5 py-2 rounded-full transition
+                  className={`flex items-center gap-2 px-5 py-2 transition
                   ${
                     active === item.name
                       ? "bg-orange-500 text-white"
@@ -106,19 +89,7 @@ const Navbar = ({
           {/* Theme Button */}
           <button
             onClick={toggleTheme}
-            className="
-              bg-themeCard/90
-              backdrop-blur-md
-              border border-orange-500/30
-              text-themeText
-              w-12 h-12
-              rounded-full
-              flex items-center justify-center
-              hover:bg-orange-500
-              hover:text-white
-              transition
-              shadow-xl
-            "
+            className="bg-themeBg border border-orange-500/30 text-themeText w-12 h-12 flex items-center justify-center hover:bg-orange-500 hover:text-white transition"
             title={isDark ? "Light Mode" : "Dark Mode"}
           >
             {isDark ? <FaSun /> : <FaMoon />}
@@ -129,16 +100,7 @@ const Navbar = ({
             href={resume}
             target="_blank"
             rel="noreferrer"
-            className="
-              bg-orange-500
-              hover:bg-orange-600
-              text-white
-              px-6 py-3
-              rounded-full
-              font-semibold
-              flex items-center gap-2
-              transition
-            "
+            className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 font-semibold flex items-center gap-2 transition"
           >
             <FaFileAlt />
             Resume
@@ -149,30 +111,28 @@ const Navbar = ({
 
       {/* ================= MOBILE ================= */}
 
-      <div className="md:hidden fixed top-4 left-0 right-0 z-50 px-4">
+      <div className="md:hidden fixed top-0 left-0 right-0 z-50">
 
-        <div className="flex items-center gap-3">
+        {/* Outside Click Overlay */}
+        {menuOpen && (
+          <div
+            className="fixed inset-0 z-40 bg-black/30"
+            onClick={() => setMenuOpen(false)}
+          />
+        )}
+
+        <div className="relative z-50 flex items-center gap-3 px-3 py-3 bg-themeCard/95 backdrop-blur-md border-b border-orange-500/30 shadow-xl">
 
           {/* Logo + Menu */}
-          <div
-            className="
-              flex-1
-              bg-themeCard/90
-              backdrop-blur-md
-              border border-orange-500/30
-              rounded-full
-              px-5 py-3
-              flex justify-between items-center
-              shadow-xl
-            "
-          >
+          <div className="flex-1 px-4 py-2 flex justify-between items-center">
+
             <img
               src="/logo.png"
               alt="Logo"
               className="h-8"
             />
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
 
               {/* Theme Button */}
               <button
@@ -199,18 +159,7 @@ const Navbar = ({
             href={resume}
             target="_blank"
             rel="noreferrer"
-            className="
-              bg-orange-500
-              hover:bg-orange-600
-              text-white
-              rounded-full
-              px-4 py-3
-              flex items-center gap-2
-              font-semibold
-              transition
-              shadow-xl
-              whitespace-nowrap
-            "
+            className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-3 flex items-center gap-2 font-semibold transition whitespace-nowrap"
           >
             <FaFileAlt />
             <span className="text-sm">Resume</span>
@@ -220,17 +169,8 @@ const Navbar = ({
 
         {/* Mobile Menu */}
         {menuOpen && (
-          <div
-            className="
-              mt-3
-              bg-themeCard/95
-              backdrop-blur-md
-              border border-orange-500/20
-              rounded-2xl
-              overflow-hidden
-              shadow-xl
-            "
-          >
+          <div className="absolute top-full left-3 right-3 z-50 mt-2 bg-themeCard border border-orange-500/20 overflow-hidden shadow-xl">
+
             {navItems.map((item) => (
               <button
                 key={item.name}
@@ -246,6 +186,7 @@ const Navbar = ({
                 {item.name}
               </button>
             ))}
+
           </div>
         )}
 
